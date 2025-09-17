@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HTML Forms</title>
+  </head>
+  <body>
+    <header>
+      <h1>HTML Forms</h1>
+    </header>
+    <main>
+      <p>
+        The fundamental truth is that a website isn't just a brochure for you to
+        read. For the web to be useful, it needs a way to collect
+        information from the user and send it back to the server. Without this,
+        you couldn't log in, search for a video, buy a product, post a comment,
+        or send a message. The web would be a read-only library.
+      </p>
+      <p>
+        <b>The input Element: The Box for Your Stuff</b> <br />This is the most
+        common form tag. It's a self-closing tag that creates an input field.
+        Its behavior changes based on its type attribute. The most basic type
+        is text. <br />
+        <code> input type="text" </code>
+        <br /><br /><b>The Need for Meaning - The label</b> <br />We need to add
+        a descriptive piece of text. The correct HTML tag for this is the label.
+        It's a tag specifically designed to be the title for a form field.
+        <br />
+        <code>
+          label First Name: /label <br />
+          input type="text"
+        </code>
+        <br /><br />
+        <b>The Need for Connection - id and for</b> <br />
+        We need a unique naming system. First, we give our input box a unique
+        name that no other element on the page has. The attribute for a unique
+        name is id. Let's give it an id of "firstName". <br />
+        Next, we tell the label which element it is for. The for attribute on
+        the label must match the id of the input. <br />
+        <code>
+          label for="firstName" First Name: /label <br />
+          input type="text" id="firstName"</code
+        >
+        <br />
+        <br />
+        <b>The Need for Submission - The form and submit</b> <br />We wrap all
+        our form fields in a form tag. This tag acts as the main container that
+        tells the browser, "Everything inside here is part of one single
+        submission." <br />We add a button that tells the form to submit. The
+        simplest way is: <code> input type="submit" </code>  <br />
+        <br />
+        <b>The Need for Data Identification - The name Attribute</b> <br />
+        We need another attribute whose sole purpose is to be the "data
+        label" or the "key" for the submitted value. This is the name attribute.
+        <br />
+        <br />
+        <b>A Better Button - The button Element</b> <br />
+        Use the button element. It's a container tag, meaning it has an opening
+        and closing tag. This allows you to put other HTML elements inside it.
+        <br /><br />
+        <b>The Need for Long-Form Text - textarea</b> <br />
+        We need a dedicated element for multi-line text input. This is
+        the textarea tag.
+        <br />
+        Unlike input, textarea is a container tag (it has an opening and closing
+        tag). It's also linked to a label using the same for and id pattern.
+      </p>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Introduction to Web Development</title>
+  </head>
+  <body>
+    <header>
+      <h1>Introduction to Web Development</h1>
+    </header>
+
+    <main>
+      <p>
+        <b> How Does Internet Work </b>
+        <br /> 
+        <b>Principle 1:</b> The Need to Share Information 
+        <br />
+        The most fundamental truth is that we have information on one computer
+        (Computer A) and we want it to be on another computer (Computer B).
+        These computers are not in the same room. 
+        <br />
+        <u>Primitive Solution</u>: Physically carry data (USB stick) → slow, not
+        scalable.
+        <br> <u>Better Solution</u>: Create a direct electronic connection.
+        <ul> 
+            <li>Use a cable (Ethernet, fiber optic).</li>
+            <li>Send signals (electrical or light pulses). </li>
+        <li>Agree on encoding:
+            <ul>
+                <li>High voltage = 1</li>
+                <li>Low voltage = 0</li>
+            </ul>
+        </li> 
+     </ul>
+        <u>Result</u>: A direct link network → allows sending bits (1s and 0s) between two computers.
+      </p>
+
+      <p>
+       <b>Principle 2</b>: The Problem of Scale
+       <br>
+       <u>Issue</u>: Direct links work for 2 computers, but not for many.
+       <ul>
+        <li>3 computers → 3 cables.</li>
+        <li>4 computers → 6 cables.</li>
+        <li>100 computers → 4,950 cables.</li>
+       </ul>
+       <u>Problem</u>: Direct connections don’t scale → impractical.
+       <br>
+       <u>Solution</u>: Use a central device (Switch).
+       <ul>
+        <li>Each computer connects to the switch.</li>
+        <li>Switch forwards messages only to the intended computer.</li>
+       </ul>
+       <u>Result</u>: Local Network (LAN) → efficient communication for multiple nearby computers (e.g., office, home).
+      </p>
+
+      <p>
+       <b>Principle 3:</b> The Problem of Connecting Networks
+       <br>
+       <u>Situation</u>:
+       <ul>
+        <li>One office = its own Local Network (LAN).</li>
+        <li>Another office = its own LAN.</li>
+        <li>Need communication between networks.</li>
+       </ul>
+       <u>Problem</u>:
+       <ul>
+        <li>Can’t connect every computer in one LAN to every computer in another.</li>
+        <li>Same scaling issue as before.</li>
+       </ul>
+       <u>Solution</u>:
+       <ul>
+        <li>Use a Router → a dedicated computer/device.</li>
+        <li>Router connects to both networks.</li>
+        <li>Passes (routes) messages between them.</li>
+       </ul>
+       <u>Expansion</u>:
+       <ul>
+        <li>Connect routers of multiple networks together.</li>
+        <li>Creates a massive web of interconnected networks.</li>
+       </ul>
+       <u>Key Idea</u>:
+       <ul>
+        <li>The Internet = network of networks.</li>
+        <li>Not a single cloud → but millions of private & public LANs linked by routers.</li>
+       </ul>
+      </p>
+
+      <p>
+       <b>Principle 4:</b> The Problem of Finding Anyone (Addressing)
+       <br>
+       <u>Problem</u>:
+       <ul>
+        <li>Global web of networks = millions of computers.</li>
+        <li>Need a way to send messages to a specific device.</li>
+       </ul>
+         <u>Solution</u>:
+       <ul>
+        <li>Use a universal addressing system, like postal addresses for houses.</li>
+        <li>Every device gets a unique IP Address (Internet Protocol Address) (e.g., 142.250.184.142).</li>
+       </ul>
+        <u>How it works</u>:
+       <ul>
+        <li>Routers check the destination IP.</li>
+        <li>Router decides the next hop (not the full path).</li>
+        <li>Each step brings the message closer to its final destination.</li>
+       </ul>
+       <u>Key Idea</u>:
+       <ul>
+        <li>IP addresses = unique identifiers that make communication across the Internet possible.</li>
+       </ul>
+      </p>
+
+       <p>
+       <b>Principle 5:</b> The Problem of Reliability and Fairness
+       <br>
+       <u>Problem with large files (e.g., 1-hour video)</u>:
+       <ol>
+        <li>Monopolizes the connection (others can’t send data).</li>
+        <li>If 1 bit is corrupted → whole file ruined → must restart.</li>
+       </ol>
+         <u>Solution</u>: Break data into small, numbered Packets.
+       <ul>
+        <li>Each packet contains:
+            <ul>
+                <li>Payload (piece of data).</li>
+                <li>Destination IP (where it’s going).</li>
+                <li>Sender IP (where it came from).</li>
+                <li>Sequence number (to reassemble correctly).</li>
+            </ul>
+       </li>
+       </ul>
+        <u>How it works</u>:
+       <ul>
+        <li>Packets travel independently (may take different routes).</li>
+        <li>Receiver collects packets, checks for missing ones, requests retransmission if needed.</li>
+        <li>Reassembles packets in correct order → recreates file.</li>
+       </ul>
+       <u>Key Idea</u>:
+       <ul>
+        <li>Protocols define rules for sending/receiving data.</li>
+        <li>Main protocol = TCP/IP (Transmission Control Protocol / Internet Protocol).</li>
+       </ul>
+      </p>
+
+      <p> <b>IP Address </b>
+        <br>
+       <u>Definition</u>: Classic format of Internet Protocol address.
+       <br>
+       <br> 
+       <u>Structure</u>:
+       <ul>
+        <li>32-bit number.</li>
+        <li>Divided into 4 sections (8 bits each).</li>
+        <li>Each section = decimal number (0–255).</li>
+        <li>Example: 172.217.16.142 (Google). </li>
+       </ul>
+        <u>Problem</u>:
+       <ul>
+        <li>Total addresses = 2³² ≈ 4.3 billion.</li>
+        <li>Seemed sufficient at first.</li>
+        <li>Growth of devices (PCs, phones, IoT, etc.) → shortage of addresses.</li>
+       </ul>
+       <u>Key Idea</u>:
+       <ul>
+        <li>Scarcity of IPv4 addresses led to public & private IPs.</li>
+        </ul>
+        </p>
+
+        <p>
+           <b>IPv6 (Internet Protocol version 6)</b>
+        <br>
+       <u>Purpose</u>: Solve IPv4 address exhaustion problem.
+       <br>
+       <br> 
+       <u>Address size</u>:
+       <ul>
+        <li>IPv4 = 32-bit → ~4.3 billion addresses.</li>
+        <li>IPv6 = 128-bit → enormous address space.</li>
+       </ul>
+        <u>Number of addresses</u>:
+       <ul>
+        <li>2¹²⁸ ≈ 340 undecillion (340,000,000,000,000,000,000,000,000,000,000,000,000).</li>
+       </ul>
+       <u>Key Idea</u>: IPv6 provides virtually unlimited unique addresses for all current and future devices.
+        </p>
+
+        <p>
+             <b>MAC Address (Media Access Control)</b>
+        <br>
+       <u>Definition</u>: Unique, permanent serial number in every network-capable device (laptops, phones, smart TVs, network ports).
+       <br> 
+       <br>
+       <u>Purpose</u>: Identifies hardware on a network; can be used for tracking if IP is known.
+      <br>
+      <br>
+        <u>Size:</u> 48-bit number → written as 12 hexadecimal digits.
+       <br>
+       <br>
+       <u>Common Formats</u>:
+       <ol>
+        <li>Colon-separated (most common): 3C:22:FB:A3:B4:C5</li>
+        <li>Hyphen-separated (Windows): 3C-22-FB-A3-B4-C5</li>
+        <li>Period-separated (Cisco, network gear): 3c22.fba3.b4c5</li>
+        <li>No separators (less common): 3C22FBA3B4C5</li>
+       </ol>
+       <u>Key Idea</u>: Permanent hardware identifier for devices on a network.
+        </p>
+
+        <p>
+            <b>Port Number</b>
+        <br>
+       <u>Definition</u>: Numerical identifier (0–65535) used to identify specific applications or services on a device.
+       <br> 
+       <br>
+       <u>Purpose</u>: Works with IP addresses to direct network traffic to the correct service.
+       <ul>
+        <li>Example: HTTP → port 80, HTTPS → port 443.</li>
+       </ul>
+        <u>Size & Type:</u> 
+        <ul>
+            <li>16-bit unsigned integer → stored using 16 binary digits, cannot be negative.</li>
+        <li>Total possible ports = 2¹⁶ = 65,536.</li>
+        </ul>
+       <u>Key Idea</u>: Port numbers ensure network traffic reaches the right application on a device.
+        </p>
+
+        <p>
+            <b>DNS (Domain Name System)</b>
+            <br>
+           <u>Definition</u>: Translates human-friendly domain names (e.g., www.google.com) into IP addresses (e.g., 142.250.72.206).
+           <br>
+           <br>
+           <u>Purpose</u>: Eliminates the need to memorize IPs; enables browsing the web easily.
+           <br>
+           <br>
+           <b>Step 1:</b> Check Local Cache
+           <ul>
+            <li>Browser Cache → recent sites.</li>
+            <li>OS Cache → Windows/macOS/Linux stores known IPs.</li>
+            <li>Router Cache → may also store IPs.</li>
+            <li>If found → process stops; site loads immediately.</li>
+           </ul>
+           <b>Step 2:</b> Recursive Resolver
+           <ul>
+            <li>Query sent to Recursive DNS Resolver (ISP or public like Google 8.8.8.8, Cloudflare 1.1.1.1).</li>
+            <li>Recursive → resolver searches DNS hierarchy on behalf of your computer.</li>
+            <li>Finds Authoritative Server → final IP answer.</li>
+           </ul>
+            <b>Step 3:</b> Return Journey
+           <ul>
+            <li>Authoritative Server → IP sent to Recursive Resolver.</li>
+            <li>Resolver caches the answer for TTL (Time-To-Live).</li>
+            <li>Resolver → sends IP to your OS → OS → browser.</li>
+           </ul>
+           <b>Step 4:</b> Final Connection
+           <ul>
+            <li>Browser now has IP → connects to correct server (e.g., port 443 for HTTPS).</li>
+            <li>Requests webpage → DNS process complete.</li>
+            <li><b> Key Idea: </b> DNS allows seamless translation from names to IPs, with caching for speed and efficiency.</li>
+           </ul>
+
+        </p>
+    </main>
+  </body>
+</html>

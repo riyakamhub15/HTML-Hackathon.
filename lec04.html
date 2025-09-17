@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>File Path system</title>
+  </head>
+  <body>
+    <header>
+      <h1>HTML File Path system</h1>
+    </header>
+
+    <main>
+    <p>
+      <b>Step 1: The First Principle (The Fundamental Truth)</b>
+      <br />
+      The most fundamental truth is this: A website is not one single file. It's
+      a collection of different files (HTML, CSS, JavaScript, images, videos,
+      fonts) that all need to work together. These files are organized into
+      folders, just like documents on your computer.
+      <br />
+      <br />
+      <b>Step 2: The Core Problem</b>
+      <br />
+      Now we have a core problem: If your index.html file needs to display an
+      image named logo.png, how does the HTML file tell the browser where
+      to find logo.png? 
+      <br>You can't just say src="logo.png" and expect it to
+      work every time. What if the logo is in an images folder? What if it's on
+      a completely different website? 
+      <br>The browser needs an exact, unambiguous
+      address to locate the file. A file path is that address.
+      <br>
+      <br>
+      <b>A) Relative File Paths (The Most Important for Your Projects)</b><br>
+      A relative file path gives directions to a file starting from the location of the file you are currently in. You will use this 99% of the time for linking your own files together (images, CSS, other HTML pages).
+      <br>
+      <img src="file path 01.png" height="250px" alt=""><br><br>
+      Here are the different scenarios:
+      <br><b>Scenario 1: Linking to a file in the SAME folder.</b><br>
+      <ul>
+        <li>The Problem: You are in index.html and want to link to about.html.</li>
+        <li>The Logic: They are neighbors, living in the same my-website/ folder. The directions are as simple as possible.</li>
+        <li>The Syntax: You just use the filename.</li>
+      </ul>
+      <img src="file path02.png" height="80px" alt=""><br>
+      <br><b>Scenario 2: Linking to a file in a SUB-FOLDER (Going Down).</b><br>
+      <ul>
+        <li>The Problem: You are in index.html and want to display logo.png.</li>
+        <li>The Logic: From index.html, you need to go into the images folder to find the logo.</li>
+        <li>The Syntax: You write the folder name, a forward slash /, and then the filename.codeHtml</li>
+      </ul>
+      <img src="file path03.png" height="65px" alt=""><br>
+      <br><b>Scenario 3: Linking to a file in a PARENT FOLDER (Going Up).</b><br>
+      <ul>
+        <li>The Problem: You are in contact.html (which is inside pages/) and you want to display logo.png (which is inside images/)./li>
+        <li>The Logic: You can't go directly from pages/ to images/. You must first go up one level out of the pages folder to get back to the main my-website/ folder. From there, you can go down into the images folder.</li>
+        <li>The Syntax: Two dots and a slash (../) means "go up one level."codeHtml</li>
+      </ul>
+      <img src="file path03.png" height="65px" alt=""><br><br>
+
+      <b>B) Absolute File Paths</b><br>An absolute file path gives the full, complete URL to a resource on the web. It starts with http:// or https://. <br>
+      You ONLY use absolute paths when you are linking to a resource that is NOT on your own website.
+<ul>
+    <li>Linking to another website.</li>
+    <li>Using a font from Google Fonts.</li>
+    <li>Using an image from an image-hosting service.</li>
+</ul><b>Example:</b> <br>
+<img src="file path05.png" height="130px" alt="">
+    </p>
+
+    <p>
+        <b>HTML Boilerplate Code</b><br> <br>
+        <b>Step 1: The First Principle (The Fundamental Truth)</b> <br>
+        The fundamental truth is that a web browser is a program that needs specific, predictable instructions to do its job. It cannot guess your intentions. You can't just give it a file with a h1 tag and expect it to know what kind of document it is, what language it's in, or how to render it properly. <br><br>
+
+        <b>Step 2: The Core Problem</b> <br><br>
+        We need a way to give the browser essential "setup information" before it starts rendering our visible content (like paragraphs and images). This setup information needs to answer critical questions:
+        <li>"What version of HTML am I reading?" (So I know which rules to follow).</li>
+        <li>"What character encoding should I use?" (So characters like ©, ’, or ₹ are displayed correctly and not as gibberish like â€™).</li>
+        <li>"What should the title of the browser tab be?"</li>
+        <li>"How should this page behave on a mobile device vs. a desktop?"</li> <br> <br>
+
+        <b>Step 3: The Logical Solution - The Boilerplate</b> <br> <br>
+        The solution is to create a standard, universal starting template—a boilerplate. This is a block of code that you will start every single HTML file with. It's not something you need to reinvent each time; you just copy-paste it and fill in the blanks.
+<br>
+It's the "blueprint of the house" that you need before you can start putting in the walls (h1 tag) and windows (img tag).
+<br>
+The Anatomy of the HTML Boilerplate: <br>
+<img src="file path 06.png" height="250px" alt="">
+    </p>
+
+    <p>
+        <b>Multipage Website</b> <br>
+        The fundamental truth is that complex information is almost never presented on a single, infinitely long page. We naturally break information into distinct, self-contained topics. A book has chapters, a store has departments, and a company has different aspects (About, Services, Contact).
+
+A multi-page website is the digital equivalent of this.
+    </p>
+
+    <p>
+        <b>1. The div (The Generic Box)</b> <br>
+        The generic, meaningless container only job is to be a box that you can put other things into. It shouldn't have any inherent meaning or style; it's just a grouping mechanism.
+
+This is the div (short for "division").
+
+By wrapping our elements in a div, we create a single "box" that we can now control.
+<br> <br>
+<b>2. class and id (The Labels for the Box)</b> <br>
+There are two types of labels(which we call attributes) that you can add to any HTML tag. <br>
+<li>We need a label for one, and only one, specific element on the entire page. It must be unique. This is perfect for major, one-of-a-kind layout sections like the main navigation bar or a search form. This is the <b>id</b>.</li>
+<li>We also need a label that we can apply to multiple elements to group them into a category. This is for things that have a similar style or function, like all the profile cards, all the error messages, or all the "buy now" buttons. This is the <b>class</b>.</li> <br> <br>
+<b>3. The span (The Inline Highlighter)</b> <br>
+We need a container that works just like a div, but is inline, meaning it does not create a line break. It just wraps a small piece of content within the natural flow of the text which is called span. <br><br>
+<li>header: This is the box for the introductory content at the top of your page or a section. It typically contains your logo, site navigation (nav), and main heading.</li>
+<li>footer: The box for the closing content at the bottom. It usually contains copyright info, contact details, and secondary links.</li>
+<li>main: This is the most important one. It defines the main, unique content of that specific page. It should not contain things that are repeated on every page (like the header or footer). There should only be one main tag per page.</li>
+    </p>
+    </main>
+  </body>
+</html>
